@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout title="Writing — Lost Coding" description="Technical articles and interactive demos.">
+  <section>
+    <h1 class="text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+      Writing
+    </h1>
+    <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} published.
+    </p>
+
+    <ul class="mt-8 divide-y divide-zinc-200 dark:divide-zinc-800/80">
+      {
+        posts.map((post) => (
+          <li class="py-5 first:pt-0">
+            <a href={`/blog/${post.id}`} class="group block">
+              <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h2 class="text-base font-medium text-zinc-900 transition-colors group-hover:text-indigo-600 dark:text-zinc-100 dark:group-hover:text-indigo-400">
+                  {post.data.title}
+                </h2>
+                <time
+                  datetime={post.data.pubDate.toISOString()}
+                  class="shrink-0 font-mono text-xs text-zinc-500 dark:text-zinc-400"
+                >
+                  {formatDate(post.data.pubDate)}
+                </time>
+              </div>
+              <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                {post.data.description}
+              </p>
+              {post.data.tags.length > 0 && (
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  {post.data.tags.map((tag) => (
+                    <span class="rounded bg-zinc-200/70 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+title: "Rebuilding Lost Coding with Astro, MDX, and Interactive Islands"
+description: "Why static-first Markdown with selective React islands is the sweet spot for technical writing—plus a live sampling demo."
+pubDate: 2026-11-29
+tags: ["astro", "mdx", "cloudflare", "web"]
+---
+
+import { InteractiveSignalDemo } from '@/components/demos/InteractiveSignalDemo';
+
+Most technical blog posts are 95% prose and code—and 5% interactive explanations that make a concept click. Shipping a full single-page app runtime just to render static articles is unnecessary overhead, while pure Markdown makes live experiments awkward.
+
+With **Astro + MDX**, every post compiles to zero-JavaScript HTML by default, and interactive React components hydrate only when they scroll into view.
+
+## Selective Hydration in MDX
+
+Embedding a live component inside a post is as simple as importing it and attaching a client directive:
+
+```tsx
+import { InteractiveSignalDemo } from '@/components/demos/InteractiveSignalDemo';
+
+<InteractiveSignalDemo client:visible />
+```
+
+Below is a live React island rendered directly inside this MDX file. Drag the **Sample Rate** below `2 × Frequency` to see aliasing kick in:
+
+<InteractiveSignalDemo client:visible />
+
+## Hosting on Cloudflare Workers
+
+Because the site builds to static HTML, CSS, and chunked island scripts in `./dist`, it deploys directly to **Cloudflare Workers Static Assets**—no separate CMS or origin server required. When we eventually want dynamic endpoints (like view counters or OG image generation), we can add them on the same Worker.

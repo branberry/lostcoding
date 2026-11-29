@@ -1,0 +1,100 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Technical notes, systems deep-dives, and interactive experiments.',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Lost Coding RSS"
+      href={new URL('rss.xml', Astro.site)}
+    />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-zinc-50 text-zinc-900 antialiased transition-colors dark:bg-zinc-950 dark:text-zinc-100">
+    <div class="mx-auto flex min-h-screen max-w-3xl flex-col px-6">
+      <header class="flex items-center justify-between py-8">
+        <a
+          href="/"
+          class="font-mono text-sm font-semibold tracking-wider text-zinc-900 hover:text-indigo-600 dark:text-zinc-100 dark:hover:text-indigo-400"
+        >
+          LOSTCODING
+        </a>
+        <nav class="flex items-center gap-6 text-sm">
+          <a
+            href="/blog"
+            class:list={[
+              'transition-colors hover:text-zinc-900 dark:hover:text-zinc-100',
+              pathname.startsWith('/blog')
+                ? 'font-medium text-zinc-900 dark:text-zinc-100'
+                : 'text-zinc-500 dark:text-zinc-400',
+            ]}
+          >
+            Writing
+          </a>
+          <a
+            href="/rss.xml"
+            class="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            RSS
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="rounded-md px-2 py-1 font-mono text-xs text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          >
+            <span class="dark:hidden">dark</span>
+            <span class="hidden dark:inline">light</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="flex-1 py-6">
+        <slot />
+      </main>
+
+      <footer class="py-10 text-xs text-zinc-500 dark:text-zinc-500">
+        <div class="flex items-center justify-between border-t border-zinc-200 pt-6 dark:border-zinc-800/80">
+          <span>&copy; {new Date().getFullYear()} Lost Coding</span>
+          <span class="font-mono">Astro + MDX on Cloudflare Workers</span>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>
