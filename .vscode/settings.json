@@ -1,0 +1,27 @@
+{
+  "editor.inlineSuggest.enabled": false,
+  "antigravity.editor.tab.enabled": false,
+  "antigravity.experimental.inlineCompletions.enabled": false,
+  "[markdown]": {
+    "editor.inlineSuggest.enabled": false,
+    "editor.quickSuggestions": {
+      "other": "off",
+      "comments": "off",
+      "strings": "off"
+    },
+    "antigravity.editor.tab.enabled": false
+  },
+  "[mdx]": {
+    "editor.inlineSuggest.enabled": false,
+    "editor.quickSuggestions": {
+      "other": "off",
+      "comments": "off",
+      "strings": "off"
+    },
+    "antigravity.editor.tab.enabled": false
+  },
+  "[plaintext]": {
+    "editor.inlineSuggest.enabled": false,
+    "antigravity.editor.tab.enabled": false
+  }
+}
